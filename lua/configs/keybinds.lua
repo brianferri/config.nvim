@@ -26,6 +26,7 @@ map(all, '<M-S-[>', "<CMD>BufferLineCyclePrev<CR>", "Cycle Previous Buffer")
 -- Gitsigns
 map(all, '<M-S-b>', '<CMD>Gitsigns blame<CR>', "Toggle Buffer Blame")
 map(all, '<M-b>', '<CMD>Gitsigns blame_line<CR>', "Show Line Blame")
+map(all, '<M-h>', '<CMD>Gitsigns preview_hunk<CR>', "Show Line Hunk")
 
 -- Visual Multi
 vim.g.VM_default_mappings = 0
