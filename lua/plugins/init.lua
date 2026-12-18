@@ -97,11 +97,6 @@ return {
         config = function() require "configs.gitsigns" end
     },
     {
-        "mg979/vim-visual-multi",
-        branch = "master",
-        event = "VeryLazy",
-    },
-    {
         "mfussenegger/nvim-dap",
         event = "VeryLazy",
         dependencies = {

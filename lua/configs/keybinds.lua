@@ -28,13 +28,15 @@ map(all, '<M-S-b>', '<CMD>Gitsigns blame<CR>', "Toggle Buffer Blame")
 map(all, '<M-b>', '<CMD>Gitsigns blame_line<CR>', "Show Line Blame")
 map(all, '<M-h>', '<CMD>Gitsigns preview_hunk<CR>', "Show Line Hunk")
 
--- Visual Multi
-vim.g.VM_default_mappings = 0
-map(all, '<M-S-d>', '<ESC><Plug>(VM-Select-All)', "VM: Select All Occurrences")
-map(all, '<C-S-Up>', '<ESC><Plug>(VM-Select-Cursor-Up)', "VM: Start Selecting Up")
-map(all, '<C-S-Down>', '<ESC><Plug>(VM-Select-Cursor-Down)', "VM: Start Selecting Down")
-map({ 'i', 'n' }, '<M-d>', '<ESC><Plug>(VM-Find-Under)', "VM: Select Next Word Down")
-map('v', '<M-d>', '<Plug>(VM-Find-Subword-Under)', "VM: Select Next Word Down")
+-- Multi Cursor
+local multicursor = require("plugins.keybinds.multicursor")
+map({ 'i', 'n' }, '<M-S-d>', '<ESC>zq*2Q1q=gv', "Multi Cursor: Select All Occurrences")
+map('v', '<M-S-d>', multicursor.select_all_matches, "Multi Cursor: Select All Occurrences", { expr = true })
+map(all, '<C-S-Up>', multicursor.add_cursor_above, "Multi Cursor: Add Cursor Above", { expr = true })
+map(all, '<C-S-Down>', multicursor.add_cursor_below, "Multi Cursor: Add Cursor Below", { expr = true })
+map({ 'i', 'n' }, '<M-d>', '<ESC>*Ngn', "Multi Cursor: Select Next Occurrence")
+map('v', '<M-d>', multicursor.select_next_match, "Multi Cursor: Select Next Occurrence")
+map('n', '<ESC>', multicursor.clear_cursors, "Multi Cursor: Clear Cursors", { expr = true })
 
 -- Split Panes
 vim.o.spr = true
