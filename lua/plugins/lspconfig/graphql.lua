@@ -177,7 +177,7 @@ local function resolve_virtual_uri_bufnr(uri)
 
     for _, candidate in ipairs(vim.api.nvim_list_bufs()) do
         if vim.api.nvim_buf_is_valid(candidate) then
-            local host = vim.uri_from_bufnr(candidate)
+            local host = vim.uri.from_buf(candidate)
             local host_len = #host
             if uri:sub(1, host_len) == host then
                 local suffix = uri:sub(host_len + 1)
@@ -298,7 +298,7 @@ end
 ---@return string
 local function virtual_uri(bufnr, suffix)
     local resolved_suffix = suffix or ".graphql"
-    return vim.uri_from_bufnr(bufnr) .. resolved_suffix
+    return vim.uri.from_buf(bufnr) .. resolved_suffix
 end
 
 ---@param text string
