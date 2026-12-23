@@ -17,7 +17,7 @@ vim.lsp.config('graphql', {
     cmd =
     ---@param dispatchers vim.lsp.rpc.Dispatchers
     ---@param config vim.lsp.ClientConfig
-    ---@return vim.lsp.rpc.PublicClient
+    ---@return vim.lsp.rpc.Client
         function(dispatchers, config)
             local cmd = { "node", graphql_lsp_path, "server", "-m", "stream" }
             if config.root_dir then
